@@ -12,7 +12,7 @@
 | Catalog | Platform | Package | Guide |
 | --- | --- | --- | --- |
 | CVP5_CV | IR1101 Roadways with Cyber Vision | [tar.gz](./Roadways/CVP5CV/CVP5_CV-export-2026-03-26T12_51_42.tar.gz) | [PDF](./Roadways/CVP5CV/CVP5_CV_IR1101_Roadways_Routed.pdf) |
-| CVP6_CV | IR1835 Roadways with Cyber Vision | [tar.gz](./Roadways/CVP6CV/CVP6_CV-export-2026-03-26T12_52_16.tar.gz) | [PDF](./Roadways/CVP6CV/CVP6_CV_IR1835_Roadways_Routed.pdf) |
+| CVP6_CV | IR1835 Roadways with Cyber Vision | [tar.gz](./Roadways/CVP6CV/CVP6_CV-export-2026-03-26T12_52_16.tar.gz) | [PDF](./Roadways/CVP6CV/CVP6_CV_IR1835_Roadways_Routed.pdf?v=d1732f6) |
 
 ## Disclaimer
 
