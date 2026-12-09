@@ -510,9 +510,9 @@
                 </label>
               </div>
               <div class="choice">
-                <input id="platform-ir1001-g2" type="radio" name="platform" value="ir1001-g2">
-                <label for="platform-ir1001-g2">
-                  <strong>IR1001-G2</strong>
+                <input id="platform-ir100x" type="radio" name="platform" value="ir100x">
+                <label for="platform-ir100x">
+                  <strong>IR100x</strong>
                   <span>Second-generation compact industrial router with dual ethernet &amp; single LTE</span>
                 </label>
               </div>
@@ -665,7 +665,7 @@
         </ul>
         <ul id="sd-routing-notes" class="notes hidden">
           <li>Unavailable SD-Routing choices are grayed out until matching catalogs are published.</li>
-          <li>Published Ethernet-primary DIA / NAT catalogs are CVP1N_SDR (IR1101), CVP2N_SDR (IR1800), and CVP8N_SDR (IR1001-G2). CVP1N_TE_SDR adds ThousandEyes on IR1101.</li>
+          <li>Published Ethernet-primary DIA / NAT catalogs are CVP1N_SDR (IR1101), CVP2N_SDR (IR1800), and CVP8N_SDR (IR100x). CVP1N_TE_SDR adds ThousandEyes on IR1101.</li>
         </ul>
       </div>
 
@@ -720,7 +720,7 @@
       platform: {
         ir1101: "IR1101",
         ir1800: "IR1800",
-        "ir1001-g2": "IR1001-G2"
+        "ir100x": "IR100x"
       },
       lte: {
         single: "Single LTE",
@@ -805,12 +805,12 @@
           { href: "./IR18xx/CVP2N_SDR/CVP2N-export-2026-09-28T21_58_38.tar.gz", label: "Download Catalog", secondary: false, download: true }
         ]
       },
-      "sd_routing|ir1001-g2|single|ethernet|dia|none": {
+      "sd_routing|ir100x|single|ethernet|dia|none": {
         state: "match",
         title: "CVP8N_SDR",
-        description: "IR1001-G2 SD-Routing catalog with primary Ethernet, single LTE backup, and DIA / NAT.",
+        description: "IR100x SD-Routing catalog with primary Ethernet, single LTE backup, and DIA / NAT.",
         links: [
-          { href: "./IR1001/CVP8N_SDR/CVP8N-export-2026-09-29T13_47_00.tar.gz", label: "Download Catalog", secondary: false, download: true }
+          { href: "./IR100x/CVP8N_SDR/CVP8N-export-2026-12-09T21_34_44.tar.gz", label: "Download Catalog", secondary: false, download: true }
         ]
       },
       "roadways|ir1101|base": {
@@ -969,33 +969,33 @@
         tar: "./IR18xx/CVP4NAS/CVP4NAS-export-2025-08-05T17_55_12.tar.gz",
         pdf: "./IR18xx/CVP4NAS/CVP4NAS_IR1800_Dual_LTE_Active_Stdby.pdf"
       },
-      "ir1001-g2|single|ethernet|dia|none": {
+      "ir100x|single|ethernet|dia|none": {
         state: "match",
         title: "CVP8N",
-        description: "IR1001-G2 with primary Ethernet and DIA maps to the published NAT catalog with wired primary and LTE backup.",
-        tar: "./IR1001/CVP8N/CVP8N-export-2026-07-09T14_27_23.tar.gz",
-        pdf: "./IR1001/CVP8N/CVP8N_IR1001_Wired_LTE_Backup_NAT.pdf"
+        description: "IR100x with primary Ethernet and DIA maps to the published NAT catalog with wired primary and LTE backup.",
+        tar: "./IR100x/CVP8N/CVP8N-export-2026-07-09T14_27_23.tar.gz",
+        pdf: "./IR100x/CVP8N/CVP8N_IR100x_Wired_LTE_Backup_NAT.pdf"
       },
-      "ir1001-g2|single|ethernet|routed": {
+      "ir100x|single|ethernet|routed": {
         state: "match",
         title: "CVP8R",
-        description: "IR1001-G2 with primary Ethernet and traffic routed to the enterprise maps to the published routed catalog with wired primary and LTE backup.",
-        tar: "./IR1001/CVP8R/CVP8R-export-2026-07-09T14_27_47.tar.gz",
-        pdf: "./IR1001/CVP8R/CVP8R_IR1001_Wired_LTE_Backup_Routed.pdf"
+        description: "IR100x with primary Ethernet and traffic routed to the enterprise maps to the published routed catalog with wired primary and LTE backup.",
+        tar: "./IR100x/CVP8R/CVP8R-export-2026-07-09T14_27_47.tar.gz",
+        pdf: "./IR100x/CVP8R/CVP8R_IR100x_Wired_LTE_Backup_Routed.pdf"
       },
-      "ir1001-g2|single|cellular|dia": {
+      "ir100x|single|cellular|dia": {
         state: "match",
         title: "CVP8NX",
-        description: "IR1001-G2 with primary Cellular and DIA maps to the published NAT catalog with LTE primary and wired backup.",
-        tar: "./IR1001/CVP8NX/CVP8NX-export-2026-07-09T15_26_40.tar.gz",
-        pdf: "./IR1001/CVP8NX/CVP8NX_IR1001_LTE_Wired_Backup_NAT.pdf"
+        description: "IR100x with primary Cellular and DIA maps to the published NAT catalog with LTE primary and wired backup.",
+        tar: "./IR100x/CVP8NX/CVP8NX-export-2026-07-09T15_26_40.tar.gz",
+        pdf: "./IR100x/CVP8NX/CVP8NX_IR100x_LTE_Wired_Backup_NAT.pdf"
       }
     };
 
     const sdRoutingNoMatch = {
       state: "warning",
       title: "No Exact Match Published",
-      description: "There is no published SD-Routing catalog for this selection yet. Available Ethernet-primary DIA / NAT catalogs are CVP1N_SDR (IR1101), CVP2N_SDR (IR1800), and CVP8N_SDR (IR1001-G2); ThousandEyes is available on IR1101 as CVP1N_TE_SDR.",
+      description: "There is no published SD-Routing catalog for this selection yet. Available Ethernet-primary DIA / NAT catalogs are CVP1N_SDR (IR1101), CVP2N_SDR (IR1800), and CVP8N_SDR (IR100x); ThousandEyes is available on IR1101 as CVP1N_TE_SDR.",
       links: []
     };
 
@@ -1045,7 +1045,7 @@
     const appUtdChoice = document.getElementById("app-utd-choice");
     const standardOptionNames = ["platform", "lte", "primary", "mode", "app_profile"];
     const sdRoutingOptions = {
-      platform: new Set(["ir1101", "ir1800", "ir1001-g2"]),
+      platform: new Set(["ir1101", "ir1800", "ir100x"]),
       lte: new Set(["single"]),
       primary: new Set(["ethernet"]),
       mode: new Set(["dia"])
@@ -1091,8 +1091,8 @@
 
       const deployment = getValue("deployment");
       const platform = getValue("platform");
-      const isIr1001G2 = platform === "ir1001-g2";
-      if (isIr1001G2) {
+      const isIr100x = platform === "ir100x";
+      if (isIr100x) {
         setRadioValue("lte", "single");
         setRadioValue("app_profile", "none");
       }
@@ -1150,23 +1150,23 @@
 
       platformStep.classList.remove("hidden");
       setSectionEnabled(platformStep, true);
-      setSectionEnabled(lteStep, !isIr1001G2);
+      setSectionEnabled(lteStep, !isIr100x);
       setSectionEnabled(singleLteStep, true);
       setSectionEnabled(singleModeStep, true);
       setSectionEnabled(appStep, true);
       setSectionEnabled(dualModeStep, true);
-      lteStep.classList.toggle("hidden", isIr1001G2);
+      lteStep.classList.toggle("hidden", isIr100x);
       platformStep.querySelector(".step-number").textContent = isSdRouting ? "2" : "3";
       lteStep.querySelector(".step-number").textContent = isSdRouting ? "3" : "4";
       singleLteStep.querySelector(".step-number").textContent = isSdRouting
-        ? (isIr1001G2 ? "3" : "4")
-        : (isIr1001G2 ? "4" : "5");
+        ? (isIr100x ? "3" : "4")
+        : (isIr100x ? "4" : "5");
       singleModeStep.querySelector(".step-number").textContent = isSdRouting
-        ? (isIr1001G2 ? "4" : "5")
-        : (isIr1001G2 ? "5" : "6");
+        ? (isIr100x ? "4" : "5")
+        : (isIr100x ? "5" : "6");
       appStep.querySelector(".step-number").textContent = isSdRouting
-        ? (isIr1001G2 ? "5" : "6")
-        : (isIr1001G2 ? "6" : "7");
+        ? (isIr100x ? "5" : "6")
+        : (isIr100x ? "6" : "7");
       dualModeStep.querySelector(".step-number").textContent = isSdRouting ? "4" : "5";
 
       if (lte === "dual") {
@@ -1189,7 +1189,7 @@
           document.getElementById("mode-routed").disabled = false;
         }
 
-        if (!isIr1001G2 && primary === "ethernet" && mode === "dia") {
+        if (!isIr100x && primary === "ethernet" && mode === "dia") {
           appStep.classList.remove("hidden");
         } else {
           appStep.classList.add("hidden");

@@ -1,6 +1,6 @@
 # Complete List of All Available SD-WAN and SD-Routing Industrial Router Catalogs
 
-<p> The table below lists all IIoT SD-WAN and SD-Routing catalogs that have been tested and validated by Cisco for use with Cisco Industrial IoT platforms (IR1101, IR1800, IR8340). Catalog guides are linked when available. Below is an example of where to import a catalog tar file in Catalyst SD-WAN Manager. </p>
+<p> The table below lists all IIoT SD-WAN and SD-Routing catalogs that have been tested and validated by Cisco for use with Cisco Industrial IoT platforms (IR100x, IR1101, IR1800, IR8340). Catalog guides are linked when available. Below is an example of where to import a catalog tar file in Catalyst SD-WAN Manager. </p>
 
 <img width="1480" height="644" alt="image" src="./metadata/cg-import.png" />
 
@@ -50,11 +50,11 @@
     </tr>
     <tr>
       <td>5</td>
-      <td><a href="./IR1001/CVP8N_SDR">CVP8N_SDR</a></td>
-      <td>IR1001-G2</td>
+      <td><a href="./IR100x/CVP8N_SDR">CVP8N_SDR</a></td>
+      <td>IR100x</td>
       <td>26.2.1</td>
       <td>NA</td>
-      <td>Single-router SD-Routing configuration with wired primary, single LTE backup, and DIA / NAT for horizontal IR1001-G2 deployments.</td>
+      <td>Single-router SD-Routing configuration with wired primary, single LTE backup, and DIA / NAT for horizontal IR100x deployments.</td>
     </tr>
     <tr>
       <td>6</td>
@@ -66,11 +66,11 @@
     </tr>
     <tr>
       <td>7</td>
-      <td><a href="./IR1001/CVP8N">CVP8N</a> <a href="./IR1001/CVP8R">CVP8R</a> <a href="./IR1001/CVP8NX">CVP8NX</a></td>
-      <td>IR1001-G2</td>
+      <td><a href="./IR100x/CVP8N">CVP8N</a> <a href="./IR100x/CVP8R">CVP8R</a> <a href="./IR100x/CVP8NX">CVP8NX</a></td>
+      <td>IR100x</td>
       <td>26.2.1</td>
       <td>NA</td>
-      <td>Single-router SD-WAN configurations for horizontal IR1001-G2 deployments: wired primary with LTE backup for DIA or routed traffic, plus LTE primary with wired backup for DIA.</td>
+      <td>Single-router SD-WAN configurations for horizontal IR100x deployments: wired primary with LTE backup for DIA or routed traffic, plus LTE primary with wired backup for DIA.</td>
     </tr>
     <tr>
       <td>8</td>
