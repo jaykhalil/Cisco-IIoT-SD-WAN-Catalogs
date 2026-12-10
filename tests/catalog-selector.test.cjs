@@ -101,7 +101,7 @@ test('IR100x SD-Routing selects the refreshed export and existing minimum releas
   assert.equal(page.nodes.get('selection-platform').textContent, 'IR100x');
   assert.match(result, /CVP8N_SDR/);
   assert.match(result, /26\.2\.1/);
-  assert.match(result, /\.\/IR100x\/CVP8N_SDR\/CVP8N-export-2026-12-09T21_34_44\.tar\.gz/);
+  assert.match(result, /\.\/IR100x\/CVP8N_SDR\/CVP8N-export-2026-12-10T18_22_18\.tar\.gz/);
   assert.equal(page.nodes.get('lte-step').classList.contains('hidden'), true);
   assert.equal(page.nodes.get('app-step').classList.contains('hidden'), true);
   for (const radio of page.radios) {
