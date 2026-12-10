@@ -28,7 +28,7 @@
       <td>2</td>
       <td><a href="./IR1101/CVP1N_SDR">CVP1N_SDR</a></td>
       <td>IR1101</td>
-      <td>20.18.1a</td>
+      <td>26.2.1</td>
       <td>NA</td>
       <td>Single-router SD-Routing configuration with wired primary, single LTE backup, and DIA / NAT for horizontal IR1101 deployments.</td>
     </tr>
@@ -36,7 +36,7 @@
       <td>3</td>
       <td><a href="./IR1101/CVP_apps/CVP1N_TE_SDR">CVP1N_TE_SDR</a></td>
       <td>IR1101</td>
-      <td>20.18.2</td>
+      <td>26.2.1</td>
       <td>ThousandEyes</td>
       <td>Same as CVP1N_SDR with ThousandEyes agent deployment included.</td>
     </tr>
@@ -44,7 +44,7 @@
       <td>4</td>
       <td><a href="./IR18xx/CVP2N_SDR">CVP2N_SDR</a></td>
       <td>IR1800</td>
-      <td>20.18.1a</td>
+      <td>26.2.1</td>
       <td>NA</td>
       <td>Single-router SD-Routing configuration with wired primary, single LTE backup, and DIA / NAT for horizontal IR1800 deployments.</td>
     </tr>
