@@ -1,4 +1,4 @@
-"""Validate the refreshed catalogs without extracting or executing their contents."""
+"""Validate catalog versions and contents without extracting or executing them."""
 
 import json
 from pathlib import Path, PurePosixPath
@@ -10,9 +10,15 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 EXPORTS = {
     "CVP8N_SDR": "IR100x/CVP8N_SDR/CVP8N-export-2026-12-10T18_22_18.tar.gz",
-    "CVP1N_SDR": "IR1101/CVP1N_SDR/CVP1N-export-2026-12-10T18_24_59.tar.gz",
-    "CVP2N_SDR": "IR18xx/CVP2N_SDR/CVP2N-export-2026-12-10T18_27_01.tar.gz",
-    "CVP1N_TE_SDR": "IR1101/CVP_apps/CVP1N_TE_SDR/CVP1nTE-export-2026-12-10T18_32_02.tar.gz",
+    "CVP1N_SDR": "IR1101/CVP1N_SDR/CVP1N-export-2026-12-11T15_05_45.tar.gz",
+    "CVP2N_SDR": "IR18xx/CVP2N_SDR/CVP2N-export-2026-12-10T21_49_47.tar.gz",
+    "CVP1N_TE_SDR": "IR1101/CVP_apps/CVP1N_TE_SDR/CVP1nTE-export-2026-12-11T15_07_35.tar.gz",
+}
+MINIMUM_VERSIONS = {
+    "CVP8N_SDR": ("26.2.1", "26.2.1"),
+    "CVP1N_SDR": ("20.18.1", "20.18.1"),
+    "CVP2N_SDR": ("20.18.1", "20.18.1"),
+    "CVP1N_TE_SDR": ("20.18.2", "20.18.2"),
 }
 
 
@@ -27,10 +33,12 @@ def walk(value):
 
 
 class SdRoutingExportsTest(unittest.TestCase):
-    def test_refreshed_exports(self):
+    def test_catalog_exports(self):
         selector = (ROOT / "catalog-selector.html").read_text()
         for catalog, relative in EXPORTS.items():
             with self.subTest(catalog=catalog):
+                minimum, displayed_minimum = MINIMUM_VERSIONS[catalog]
+                band_enabled = False
                 package = ROOT / relative
                 self.assertLess(package.stat().st_size, 5_000_000)
                 with tarfile.open(package, "r:gz") as archive:
@@ -54,23 +62,23 @@ class SdRoutingExportsTest(unittest.TestCase):
                 self.assertEqual(main["solution"], "sd-routing")
                 self.assertEqual(metadata["solution"], ["sd-routing"])
                 self.assertEqual(metadata["groups"][0]["name"], main["name"])
-                self.assertEqual(metadata["minVManageVersion"], "26.2.1")
-                self.assertEqual(group_metadata["vmanage_min_version"], "26.2.1")
+                self.assertEqual(metadata["minVManageVersion"], minimum)
+                self.assertEqual(group_metadata["vmanage_min_version"], minimum)
                 self.assertIn(relative, selector)
-                self.assertRegex(selector, rf'{catalog}: "26\.2\.1"')
+                self.assertIn(f'{catalog}: "{displayed_minimum}"', selector)
 
                 band_parcels = [item for item in walk(main)
                                 if item.get("parcelType") == "cellular-bandselect"]
                 self.assertTrue(band_parcels)
                 for parcel in band_parcels:
                     self.assertEqual(parcel["data"]["enable"]["optionType"], "global")
-                    self.assertIs(parcel["data"]["enable"]["value"], False)
+                    self.assertIs(parcel["data"]["enable"]["value"], band_enabled)
 
                 # Export metadata repeats field values as encoded JSON.
                 fields = json.loads(metadata["details"]["fields"])
                 for item in walk(fields):
                     if "cellular-bandselect" in item.get("parcel", "") and item.get("name") == "enable":
-                        self.assertIs(item["value"], False)
+                        self.assertIs(item["value"], band_enabled)
 
                 for item in walk(main):
                     password = item.get("password")
